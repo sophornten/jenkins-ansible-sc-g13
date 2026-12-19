@@ -1,6 +1,6 @@
 # Filename: deploy-svc.yaml
 - name: Deploy SVC Playbook 
-  hosts: worker1
+  hosts: worker2
   vars: 
     workspace: /home/kk/react-app
   tasks: 
@@ -12,9 +12,24 @@
       copy: 
         src: ../configs/react-compose.yaml 
         dest: "{{workspace}}/docker-compose.yaml"
-
+    # sudo snap install yq --classic 
+    - name: Install Yq 
+      become: true 
+      community.general.snap: 
+        name: yq 
+        classic: true 
+        state: present 
+    - name: Debug New Image Name
+      debug: 
+        msg: "New Image is : {{ new_img }}"
+    - name: Update Image Name 
+      command: > 
+        yq -i '.services.react-svc.image="{{ new_image}}"' docker-compose.yaml
+      args: 
+        chdir: "{{workspace}}"
     - name: Start Service 
       command: docker compose up -d 
       args: 
         chdir: "{{workspace }}"
-      
+
+    #- name: Config Domain name and HTTPS 

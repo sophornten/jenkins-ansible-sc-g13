@@ -84,6 +84,7 @@ pipeline {
                     docker tag ${FULL_IMAGE} ${NAME}/${FULL_IMAGE}
                     docker login -u ${NAME} -p ${PASS}
                     docker push ${NAME}/${FULL_IMAGE}  
+                    
                 """
                 }
             }
@@ -93,9 +94,9 @@ pipeline {
         stage("Deploy"){
             steps{
                 dir('ansible'){
-
                     sh """
                     ansible worker2 -m ping 
+                    ansible-playbook playbooks/deploy-svc.yaml -e "new_img=lyvanna544/${FULL_IMAGE}"
                     """
                 }
             }
