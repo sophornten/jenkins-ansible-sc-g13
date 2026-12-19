@@ -3,6 +3,8 @@
   hosts: worker2
   vars: 
     workspace: /home/kk/react-app
+    domain_name: "g13-react.akasdev.com"
+    service_port: "3000"
   tasks: 
     - name: Create Workspace directory 
       file: 
@@ -32,4 +34,13 @@
       args: 
         chdir: "{{workspace }}"
 
-    #- name: Config Domain name and HTTPS 
+    - name: Config Domain name and HTTPS 
+      become: true 
+      script: ../configs/auto-add-domain.sh "{{domain_name}}" "{{service_port}}" 
+      args: 
+        executable: /bin/bash
+      register: script_result
+    - name: Display Script Results 
+      debug: 
+        var: script_result.stdout_lines 
+
