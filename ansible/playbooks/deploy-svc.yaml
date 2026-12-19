@@ -36,7 +36,7 @@
 
     - name: Config Domain name and HTTPS 
       become: true 
-      script: ../configs/auto-add-domain.sh "{{domain_name}}" "{{service_port}}" 
+      script: ../scripts/auto-add-domain.sh "{{domain_name}}" "{{service_port}}" 
       args: 
         executable: /bin/bash
       register: script_result
