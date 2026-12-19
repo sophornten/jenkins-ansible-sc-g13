@@ -11,7 +11,7 @@ pipeline {
 
             steps {
                 dir('application'){
-                    git 'https://github.com/keoKAY/reactjs-devop8-template.git'
+                    git 'https://github.com/sophornten/reactjs-devop8-template.git'
                 }
             }
         }
