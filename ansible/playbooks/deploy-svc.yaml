@@ -1,9 +1,9 @@
 # Filename: deploy-svc.yaml
 - name: Deploy SVC Playbook 
-  hosts: worker2
+  hosts: worker01
   vars: 
-    workspace: /home/kk/react-app
-    domain_name: "g13-react.akasdev.com"
+    workspace: /home/ubuntu/react-app
+    domain_name: "g13-react.devclup.party"
     service_port: "3000"
   tasks: 
     - name: Create Workspace directory 
