@@ -24,7 +24,7 @@
         msg: "New Image is : {{ new_img }}"
     - name: Update Image Name 
       command: > 
-        yq -i '.services.react-svc.image="{{ new_image}}"' docker-compose.yaml
+        yq -i '.services.react-svc.image="{{ new_img}}"' docker-compose.yaml
       args: 
         chdir: "{{workspace}}"
     - name: Start Service 
