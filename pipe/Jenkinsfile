@@ -95,7 +95,7 @@ pipeline {
             steps{
                 dir('ansible'){
                     sh """
-                    ansible worker2 -m ping 
+                    ansible worker01 -m ping 
                     ansible-playbook playbooks/deploy-svc.yaml -e "new_img=lyvanna544/${FULL_IMAGE}"
                     """
                 }
